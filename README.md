@@ -22,7 +22,7 @@
 ## Сурсы
 
 - `iOS27Animations` 1.5.5
-- `iOS27AnimationsReborn` 1.0.0 Beta 2
+- `iOS27AnimationsReborn` 1.0.0 Beta 2.1
 
 ```sh
 make -C iOS27Animations package FINALPACKAGE=1

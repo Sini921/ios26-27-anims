@@ -1,5 +1,10 @@
 # История изменений
 
+## Reborn 1.0.0 Beta 2.1
+
+- fixed blurry home bar after opening or closing apps
+- tested on iphone 14 pro max ios 16.2
+
 ## 1.5.5 / Reborn 1.0.0 Beta 2
 
 - fixed crash on ios 15

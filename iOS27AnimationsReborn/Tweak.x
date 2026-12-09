@@ -1331,18 +1331,29 @@ static void CG27ClearCornerResetAnimations(UIView *root) {
     }
 }
 
+// Only the card's own clipping layers follow the window corner. Small rounded
+// views riding in the item container or its accessories (the home bar pill,
+// badges, icons) keep their stock radius: rescaling them is a model change that
+// SpringBoard never undoes, so the home bar stayed smeared until a respring.
+static BOOL CG27SkipsCornerReset(UIView *v) {
+    NSString *name = NSStringFromClass(v.class);
+    return [name containsString:@"Badge"] || [name containsString:@"HomeGrabber"] || [name containsString:@"LumaDodge"] ||
+        [name containsString:@"IconView"] || [name containsString:@"IconImage"];
+}
+
 static void CG27ResetCornerLayers(UIView *root, double radius, SBFFluidBehaviorSettings *settings) {
     if (!root) return;
     double W = UIScreen.mainScreen.bounds.size.width;
+    double minWidth = 0.5 * root.bounds.size.width;
     double response = settings.response * UIAnimationDragCoefficient();
     if (!isfinite(response) || response <= 0) return;
     NSMutableArray<UIView *> *stack = [NSMutableArray arrayWithObject:root];
     [CATransaction begin]; [CATransaction setDisableActions:YES];
     while (stack.count) {
         UIView *v = stack.lastObject; [stack removeLastObject];
-        if ([NSStringFromClass(v.class) containsString:@"Badge"]) continue;
+        if (CG27SkipsCornerReset(v)) continue;
         CALayer *layer = v.layer;
-        if (layer.cornerRadius > 0 && v.bounds.size.width > 1) {
+        if (layer.cornerRadius > 0 && v.bounds.size.width > 1 && v.bounds.size.width >= minWidth) {
             double target = radius * v.bounds.size.width / W;
             double current = (layer.presentationLayer ?: layer).cornerRadius;
             [v stopSettingPresentationValueForKey:@"cornerRadius"];
