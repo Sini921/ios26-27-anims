@@ -1,5 +1,10 @@
 # История изменений
 
+## Reborn 1.0.0 Beta 2.2
+
+- fixed icons turning round for a moment when closing apps
+- home bar stays sharp
+
 ## Reborn 1.0.0 Beta 2.1
 
 - fixed blurry home bar after opening or closing apps
